@@ -1,0 +1,71 @@
+# Example dedupe rules for the immich:dedupe skill.
+#
+# Copy this to one of:
+#   ./dedupe.toml                              (cwd, picked up automatically)
+#   ~/.config/immich-skills/dedupe.toml        (user global)
+# Or pass explicitly: --rules path/to/file.toml
+# Or via env: IMMICH_DEDUPE_RULES=path/to/file.toml
+#
+# This file is a SPARSE OVERRIDE — only specify what you want to change. Any
+# section or field you omit falls back to the built-in default (shown below
+# under each rule).
+#
+# Rule names: plus_n, edited, heic_jpg, raw_jpg, uuid
+
+# ----------------------------------------------------------------------------
+# Per-rule config
+# ----------------------------------------------------------------------------
+
+# Pattern: DSCF5474+1.jpg vs DSCF5474.jpg → delete the +N copy.
+# Defaults: enabled=true, check_size=true, check_time=true, size_tolerance_pct=1.0, time_tolerance_sec=60
+[rules.plus_n]
+# enabled = true
+# size_tolerance_pct = 1.0
+# time_tolerance_sec = 60
+
+# Pattern: name-edited.jpg → delete the edited copy.
+# Defaults: enabled=true, check_size=false, check_time=false (filename is sufficient signal).
+[rules.edited]
+# enabled = true
+
+# Pattern: same base name, HEIC vs JPG → keep one, delete the other.
+# Defaults: enabled=true, check_size=false, check_time=true (60s), keep="heic"
+[rules.heic_jpg]
+# enabled = true
+# keep = "heic"          # or "jpg" to flip the default
+# time_tolerance_sec = 60
+
+# Pattern: same base name, RAW vs JPG → stack with `keep` as the primary.
+# Defaults: enabled=true, check_size=false, check_time=true (60s), keep="jpg"
+[rules.raw_jpg]
+# enabled = true
+# keep = "jpg"           # or "raw" to make the RAW the stack primary
+# time_tolerance_sec = 60
+
+# Pattern: UUID-named asset alongside a camera-named one → delete the UUID.
+# Defaults: enabled=true, check_size=false, check_time=true (86400s = 24h),
+#           respect_cli_overrides=false (so --time-tolerance won't break this rule).
+[rules.uuid]
+# enabled = true
+# time_tolerance_sec = 86400
+
+# ----------------------------------------------------------------------------
+# Order
+# ----------------------------------------------------------------------------
+
+# Pattern priority. The first matching rule wins for each duplicate group.
+# Default: ["plus_n", "edited", "heic_jpg", "raw_jpg", "uuid"]
+# Any rule omitted from `patterns` is appended at the end (you can disable it
+# instead with `enabled = false` if you really want it dropped).
+# [order]
+# patterns = ["plus_n", "edited", "heic_jpg", "raw_jpg", "uuid"]
+
+# ----------------------------------------------------------------------------
+# Extensions
+# ----------------------------------------------------------------------------
+
+# RAW file extensions used by the raw_jpg rule.
+# Default: [".raf", ".arw", ".dng", ".cr2", ".cr3", ".nef", ".orf", ".rw2", ".pef", ".srw", ".x3f", ".hif"]
+# Use `raw` to REPLACE the default list, or `raw_extra` to ADD to it.
+# [extensions]
+# raw_extra = [".3fr", ".srf"]

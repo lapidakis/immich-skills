@@ -1,0 +1,11 @@
+{
+  "name": "immich",
+  "version": "0.1.0",
+  "description": "Skills for managing a self-hosted Immich photo library: dedupe existing assets and sync SD cards (RAWs to NAS, JPEGs to Immich) without filename collisions.",
+  "author": {
+    "name": "Mike Lapidakis"
+  },
+  "homepage": "https://github.com/lapidakis/immich-skills",
+  "repository": "https://github.com/lapidakis/immich-skills",
+  "license": "MIT"
+}
